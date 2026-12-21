@@ -1,0 +1,1534 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>فرم ثبت‌نام دانشگاه</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --b9: #0b2a6f;
+        --b7: #1556d6;
+        --b5: #3b82f6;
+        --b1: #e8f0ff;
+        --b0: #f5f8ff;
+        --tx: #14213d;
+        --mut: #5b6b8c;
+        --ln: #d6e2fb;
+        --err: #d6293e;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Vazirmatn, Tahoma, sans-serif;
+        background: var(--b0);
+        color: var(--tx);
+        line-height: 1.9;
+      }
+      .hero {
+        background: linear-gradient(135deg, var(--b9), var(--b7));
+        color: #fff;
+        padding: 56px 20px 96px;
+        text-align: center;
+      }
+      .hero h1 {
+        margin: 0 0 10px;
+        font-size: clamp(26px, 5vw, 40px);
+        font-weight: 800;
+      }
+      .hero p {
+        margin: 0 auto;
+        max-width: 560px;
+        opacity: 0.9;
+      }
+      .wrap {
+        max-width: 860px;
+        margin: -60px auto 60px;
+        padding: 0 16px;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid var(--ln);
+        border-radius: 16px;
+        padding: 26px;
+        margin-bottom: 18px;
+        box-shadow: 0 10px 30px rgba(11, 42, 111, 0.08);
+      }
+      .card h2 {
+        margin: 0 0 16px;
+        font-size: 19px;
+        color: var(--b9);
+        padding-right: 12px;
+        border-right: 4px solid var(--b7);
+      }
+      .notice {
+        background: var(--b1);
+        border-radius: 12px;
+        padding: 14px 16px;
+        color: var(--b9);
+        font-size: 14.5px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .full {
+        grid-column: 1/-1;
+      }
+      label {
+        display: block;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 4px;
+      }
+      label i {
+        color: var(--err);
+        font-style: normal;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        font: inherit;
+        padding: 11px 13px;
+        border: 1.5px solid var(--ln);
+        border-radius: 10px;
+        background: #fff;
+        color: var(--tx);
+        transition:
+          border 0.15s,
+          box-shadow 0.15s;
+      }
+      textarea {
+        min-height: 110px;
+        resize: vertical;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--b5);
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+      }
+      input[type="file"] {
+        padding: 9px;
+        background: var(--b0);
+      }
+      .bad {
+        border-color: var(--err) !important;
+      }
+      .hint {
+        font-size: 12.5px;
+        color: var(--mut);
+        margin-top: 3px;
+      }
+      .hide {
+        display: none;
+      }
+      .terms {
+        max-height: 230px;
+        overflow: auto;
+        border: 1.5px solid var(--ln);
+        border-radius: 10px;
+        padding: 14px 18px;
+        font-size: 14px;
+        background: var(--b0);
+      }
+      .terms ol {
+        margin: 0;
+        padding-right: 18px;
+      }
+      .chk {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin-top: 14px;
+      }
+      .chk input {
+        width: 20px;
+        height: 20px;
+        margin-top: 5px;
+        accent-color: var(--b7);
+      }
+      .chk label {
+        margin: 0;
+      }
+      button {
+        width: 100%;
+        font: inherit;
+        font-weight: 700;
+        font-size: 17px;
+        padding: 15px;
+        border: 0;
+        border-radius: 12px;
+        background: var(--b7);
+        color: #fff;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      button:hover {
+        background: var(--b9);
+      }
+      button:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+      button:focus-visible {
+        outline: 3px solid var(--b5);
+        outline-offset: 2px;
+      }
+      #msg {
+        margin-top: 14px;
+        text-align: center;
+        font-weight: 500;
+      }
+      .ok {
+        background: #fff;
+        border: 1px solid var(--ln);
+        border-radius: 16px;
+        padding: 48px 24px;
+        text-align: center;
+      }
+      .ok b {
+        display: grid;
+        place-items: center;
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 14px;
+        border-radius: 50%;
+        background: var(--b7);
+        color: #fff;
+        font-size: 34px;
+      }
+      @media (max-width: 620px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .card {
+          padding: 20px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+
+      /* ---- upgrade ---- */
+      html {
+        scroll-behavior: smooth;
+      }
+      .bar {
+        position: fixed;
+        top: 0;
+        inset-inline: 0;
+        height: 5px;
+        background: var(--b1);
+        z-index: 9;
+      }
+      .bar span {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, var(--b5), var(--b7), var(--b9));
+        transition: width 0.4s;
+      }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        background: radial-gradient(
+          120% 140% at 80% 0%,
+          #2f6df0 0%,
+          var(--b7) 40%,
+          var(--b9) 100%
+        );
+        padding: 72px 20px 120px;
+      }
+      .hero .in {
+        position: relative;
+        z-index: 1;
+      }
+      .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(60px);
+        opacity: 0.45;
+        animation: fl 14s ease-in-out infinite alternate;
+      }
+      .b1 {
+        width: 340px;
+        height: 340px;
+        background: #7fb0ff;
+        top: -120px;
+        left: -80px;
+      }
+      .b2 {
+        width: 300px;
+        height: 300px;
+        background: #fff;
+        bottom: -160px;
+        right: -60px;
+        opacity: 0.25;
+        animation-delay: -6s;
+      }
+      @keyframes fl {
+        to {
+          transform: translate(50px, 40px) scale(1.15);
+        }
+      }
+      .pill {
+        display: inline-block;
+        padding: 4px 16px;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 99px;
+        font-size: 13px;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(6px);
+        margin-bottom: 16px;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        bottom: -1px;
+        height: 48px;
+        background: var(--b0);
+        clip-path: ellipse(60% 100% at 50% 100%);
+      }
+      .steps {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+        margin-top: 26px;
+      }
+      .steps span {
+        padding: 5px 14px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.16);
+        font-size: 13px;
+      }
+      .card {
+        position: relative;
+        overflow: hidden;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .card:hover {
+        box-shadow: 0 18px 40px rgba(21, 86, 214, 0.14);
+      }
+      .card h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border: 0;
+        padding: 0;
+      }
+      .card h2::before {
+        content: "";
+        width: 6px;
+        height: 22px;
+        border-radius: 4px;
+        background: linear-gradient(var(--b5), var(--b9));
+      }
+      input:not([type="file"]):not([type="checkbox"]):valid:not(
+          :placeholder-shown
+        ),
+      select:valid {
+        border-color: #9dbdf7;
+      }
+      .file {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px;
+        border: 2px dashed #9dbdf7;
+        border-radius: 12px;
+        background: var(--b0);
+        cursor: pointer;
+        transition: 0.15s;
+      }
+      .file:hover,
+      .file.has {
+        background: var(--b1);
+        border-color: var(--b7);
+      }
+      .file input {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+        width: 100%;
+        height: 100%;
+      }
+      .file .ic {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: var(--b7);
+        color: #fff;
+        font-size: 20px;
+      }
+      .file .nm {
+        font-size: 13.5px;
+        color: var(--mut);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .file.has .nm {
+        color: var(--b9);
+        font-weight: 500;
+      }
+      button[type="submit"] {
+        position: relative;
+        background: linear-gradient(
+          135deg,
+          var(--b5),
+          var(--b7) 50%,
+          var(--b9)
+        );
+        box-shadow: 0 10px 24px rgba(21, 86, 214, 0.35);
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+      }
+      button[type="submit"]:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 30px rgba(21, 86, 214, 0.45);
+      }
+      button.load::after {
+        content: "";
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        margin-right: 10px;
+        vertical-align: -2px;
+        border: 2px solid #fff;
+        border-top-color: transparent;
+        border-radius: 50%;
+        animation: sp 0.7s linear infinite;
+      }
+      @keyframes sp {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .ok {
+        animation: pop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0.9);
+          opacity: 0;
+        }
+      }
+      .ok b {
+        box-shadow: 0 0 0 10px var(--b1);
+      }
+
+      /* ---- animation + contact ---- */
+      .rv {
+        opacity: 0;
+        transform: translateY(26px);
+        transition:
+          opacity 0.7s,
+          transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .rv.in {
+        opacity: 1;
+        transform: none;
+      }
+      .hero h1 {
+        background: linear-gradient(90deg, #fff, #cfe0ff, #fff);
+        background-size: 200% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: sh 5s linear infinite;
+      }
+      @keyframes sh {
+        to {
+          background-position: -200% 0;
+        }
+      }
+      .steps span {
+        animation: fl2 3.4s ease-in-out infinite alternate;
+      }
+      .steps span:nth-child(2) {
+        animation-delay: 0.3s;
+      }
+      .steps span:nth-child(3) {
+        animation-delay: 0.6s;
+      }
+      .steps span:nth-child(4) {
+        animation-delay: 0.9s;
+      }
+      .steps span:nth-child(5) {
+        animation-delay: 1.2s;
+      }
+      @keyframes fl2 {
+        to {
+          transform: translateY(-5px);
+        }
+      }
+      .hbtn {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 22px;
+      }
+      .hbtn a,
+      .ct a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 99px;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 14.5px;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .hbtn a {
+        background: #fff;
+        color: var(--b9);
+      }
+      .hbtn a:hover,
+      .ct a:hover {
+        transform: translateY(-3px) scale(1.03);
+        box-shadow: 0 10px 22px rgba(11, 42, 111, 0.25);
+      }
+      .ct {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .ct a {
+        justify-content: center;
+        border-radius: 14px;
+        padding: 16px;
+        color: #fff;
+        flex-direction: column;
+        gap: 2px;
+        text-align: center;
+      }
+      .ct small {
+        opacity: 0.85;
+        font-size: 12.5px;
+        direction: ltr;
+      }
+      .ct .w {
+        background: linear-gradient(135deg, #1db954, #0b8a3e);
+      }
+      .ct .t {
+        background: linear-gradient(135deg, var(--b5), var(--b7));
+      }
+      .ct .c {
+        background: linear-gradient(135deg, var(--b7), var(--b9));
+      }
+      .fab {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        z-index: 8;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #1db954;
+        color: #fff;
+        font-size: 28px;
+        text-decoration: none;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+        animation: pl 2.2s infinite;
+      }
+      @keyframes pl {
+        0% {
+          box-shadow: 0 0 0 0 rgba(29, 185, 84, 0.6);
+        }
+        70% {
+          box-shadow: 0 0 0 20px rgba(29, 185, 84, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(29, 185, 84, 0);
+        }
+      }
+      button[type="submit"]::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 12px;
+        background: linear-gradient(
+          110deg,
+          transparent 30%,
+          rgba(255, 255, 255, 0.35) 50%,
+          transparent 70%
+        );
+        background-size: 250% 100%;
+        animation: sw 3s infinite;
+      }
+      @keyframes sw {
+        from {
+          background-position: 150% 0;
+        }
+        to {
+          background-position: -150% 0;
+        }
+      }
+      .cf {
+        position: fixed;
+        top: -20px;
+        width: 10px;
+        height: 14px;
+        border-radius: 2px;
+        z-index: 20;
+        pointer-events: none;
+        animation: fall linear forwards;
+      }
+      @keyframes fall {
+        to {
+          top: 105vh;
+          margin-left: 60px;
+        }
+      }
+      footer {
+        text-align: center;
+        color: var(--mut);
+        font-size: 13px;
+        padding: 0 16px 40px;
+      }
+      @media (max-width: 620px) {
+        .ct {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+        }
+        .rv {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* ---- formal redesign ---- */
+      :root {
+        --b9: #08204f;
+        --b7: #134bb5;
+        --b5: #2f6fdc;
+        --b1: #eaf1ff;
+        --b0: #f3f6fb;
+        --ln: #cfdbf0;
+        --gold: #b8934a;
+      }
+      body {
+        background: var(--b0) linear-gradient(var(--b0), #fff 600px);
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 8px max(16px, calc(50% - 430px));
+        background: #051634;
+        color: #cfe0ff;
+        font-size: 12.5px;
+      }
+      .hero {
+        background: linear-gradient(180deg, var(--b9), #0d357f);
+        padding: 44px 20px 110px;
+        border-bottom: 3px solid var(--gold);
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        background-size: 38px 38px;
+        mask-image: linear-gradient(#000, transparent);
+      }
+      .hero::after {
+        display: none;
+      }
+      .blob {
+        opacity: 0.25;
+      }
+      .seal {
+        width: 84px;
+        height: 84px;
+        margin-bottom: 12px;
+        animation: rot 40s linear infinite;
+        filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+      }
+      @keyframes rot {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .pill {
+        border-radius: 4px;
+        border-color: var(--gold);
+        background: transparent;
+        color: #f1dcae;
+        letter-spacing: 0.3px;
+      }
+      .hero h1 {
+        font-weight: 800;
+        letter-spacing: -0.3px;
+      }
+      .steps span {
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+      }
+      .hbtn a {
+        border-radius: 6px;
+      }
+      .wrap {
+        margin-top: -64px;
+      }
+      .card {
+        border-radius: 10px;
+        padding: 0;
+        border: 1px solid var(--ln);
+        box-shadow:
+          0 2px 0 rgba(8, 32, 79, 0.04),
+          0 14px 34px rgba(8, 32, 79, 0.07);
+      }
+      .card > * {
+        margin-inline: 26px;
+      }
+      .card > h2 {
+        margin: 0 0 20px;
+        padding: 15px 26px;
+        background: linear-gradient(90deg, var(--b1), #fff);
+        border-bottom: 1px solid var(--ln);
+        font-size: 17px;
+      }
+      .card > h2::before {
+        display: none;
+      }
+      .card > :last-child {
+        margin-bottom: 26px;
+      }
+      .card.notice {
+        padding: 16px 22px;
+        border-right: 4px solid var(--gold);
+        background: #fff;
+      }
+      .no {
+        display: inline-grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 6px;
+        background: var(--b9);
+        color: #fff;
+        font-size: 14px;
+        margin-left: 12px;
+        border: 1px solid var(--gold);
+      }
+      .notice {
+        border-radius: 8px;
+      }
+      .card .notice {
+        background: var(--b1);
+      }
+      input,
+      select,
+      textarea {
+        border-radius: 6px;
+        border: 1px solid #b9c9e6;
+        background: #fcfdff;
+      }
+      label {
+        color: var(--b9);
+        font-weight: 700;
+        font-size: 13.5px;
+      }
+      .file {
+        border-radius: 8px;
+        border-color: #9dbdf7;
+      }
+      .terms {
+        border-radius: 6px;
+      }
+      button[type="submit"] {
+        border-radius: 8px;
+        background: linear-gradient(180deg, var(--b7), var(--b9));
+        border-bottom: 3px solid var(--gold);
+      }
+      button[type="submit"]::before {
+        border-radius: 8px;
+      }
+      .ct a {
+        border-radius: 8px;
+      }
+      .warn {
+        color: #9a5b00 !important;
+      }
+
+      /* ---- polish v4 ---- */
+      .th {
+        flex: none;
+        width: 44px;
+        height: 44px;
+        border-radius: 8px;
+        object-fit: cover;
+        border: 2px solid #fff;
+        box-shadow: 0 2px 8px rgba(8, 32, 79, 0.3);
+      }
+      .tl {
+        list-style: none;
+        padding: 0;
+        margin: 0 26px 26px;
+        position: relative;
+      }
+      .tl::before {
+        content: "";
+        position: absolute;
+        right: 15px;
+        top: 8px;
+        bottom: 8px;
+        width: 2px;
+        background: linear-gradient(var(--b5), var(--gold));
+      }
+      .tl li {
+        position: relative;
+        padding: 6px 50px 14px 0;
+        counter-increment: s;
+      }
+      .tl li::before {
+        content: counter(s);
+        position: absolute;
+        right: 0;
+        top: 4px;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--b9);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        border: 2px solid var(--gold);
+      }
+      .tl {
+        counter-reset: s;
+      }
+      .tl b {
+        display: block;
+        color: var(--b9);
+      }
+      .tl span {
+        color: var(--mut);
+        font-size: 14px;
+      }
+      .tl li:hover::before {
+        animation: pop 0.4s;
+      }
+      input:hover,
+      select:hover,
+      textarea:hover {
+        border-color: #8fb0ea;
+      }
+      .card > h2 {
+        position: relative;
+      }
+      .card > h2::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: -1px;
+        height: 2px;
+        width: 70px;
+        background: var(--gold);
+      }
+      ::selection {
+        background: var(--b7);
+        color: #fff;
+      }
+      .bar span {
+        box-shadow: 0 0 12px var(--b5);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <span>دفتر ثبت‌نام و پذیرش دانشجویان بین‌المللی</span
+      ><span dir="ltr">+989335307141</span>
+    </div>
+    <div class="bar"><span id="fill"></span></div>
+    <header class="hero">
+      <i class="blob b1"></i><i class="blob b2"></i>
+      <div class="in">
+        <svg class="seal" viewBox="0 0 64 64" aria-hidden="true">
+          <circle
+            cx="32"
+            cy="32"
+            r="30"
+            fill="none"
+            stroke="#fff"
+            stroke-width="2"
+          />
+          <circle
+            cx="32"
+            cy="32"
+            r="25"
+            fill="none"
+            stroke="#9dbdf7"
+            stroke-width="1"
+            stroke-dasharray="2 3"
+          />
+          <path d="M32 17 12 27l20 10 14-7v11h3V29.5L52 27z" fill="#fff" />
+          <path d="M20 35v8c0 3 6 6 12 6s12-3 12-6v-8l-12 6z" fill="#9dbdf7" />
+        </svg>
+        <span class="pill">ثبت‌نام آنلاین ۱۴۰۵</span>
+        <h1>فرم ثبت‌نام دانشگاه</h1>
+        <p>
+          اطلاعات خود را با دقت تکمیل کنید. پس از ارسال، مسئول ثبت‌نام با شما
+          تماس می‌گیرد.
+        </p>
+        <div class="hbtn">
+          <a href="https://wa.me/989335307141" target="_blank" rel="noopener"
+            >💬 واتساپ</a
+          ><a href="https://t.me/kabus_black" target="_blank" rel="noopener"
+            >✈️ تلگرام</a
+          ><a
+            href="https://t.me/Iran_Student_Visa"
+            target="_blank"
+            rel="noopener"
+            >📢 کانال ویزا</a
+          >
+        </div>
+        <div class="steps">
+          <span>مشخصات</span><span>تحصیلات</span><span>پرسش‌ها</span
+          ><span>مدارک</span><span>تعهدنامه</span>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="done" class="ok hide">
+        <b>✓</b>
+        <h2 style="margin: 0 0 6px">درخواست شما ارسال شد</h2>
+        <p style="margin: 0; color: var(--mut)">
+          اطلاعات شما با موفقیت ثبت شد. مسئول ثبت‌نام به‌زودی با شما تماس
+          می‌گیرد.
+        </p>
+      </div>
+      <form id="f" novalidate>
+        <div class="card notice">
+          هر مقدار از اطلاعات را که در اختیار دارید وارد کنید. تکمیل نبودن برخی
+          بخش‌ها مانعی برای ارسال نیست، اما اطلاعات کامل‌تر روند بررسی را
+          سریع‌تر می‌کند.
+        </div>
+
+        <section class="card">
+          <h2><b class="no">1</b>مشخصات فردی</h2>
+          <div class="grid">
+            <div>
+              <label>نام و نام خانوادگی</label
+              ><input name="نام و نام خانوادگی" />
+            </div>
+            <div><label>نام پدر</label><input name="نام پدر" /></div>
+            <div><label>نام پدربزرگ</label><input name="نام پدربزرگ" /></div>
+            <div><label>نام مادر</label><input name="نام مادر" /></div>
+            <div><label>مذهب</label><input name="مذهب" /></div>
+            <div>
+              <label>شماره پاسپورت</label
+              ><input name="شماره پاسپورت" dir="ltr" />
+            </div>
+            <div>
+              <label>وضعیت تأهل</label
+              ><select name="وضعیت تأهل" id="mar">
+                <option value="">انتخاب کنید</option>
+                <option>مجرد</option>
+                <option>متأهل</option>
+              </select>
+            </div>
+            <div>
+              <label>تعداد فرزندان</label
+              ><input name="تعداد فرزندان" type="number" min="0" />
+            </div>
+            <div class="full hide" id="sp">
+              <label>نام کامل همسر و شماره پاسپورت او</label
+              ><input name="همسر (نام و پاسپورت)" />
+            </div>
+            <div class="full">
+              <label>مهارت‌ها</label><input name="مهارت‌ها" />
+            </div>
+            <div class="full">
+              <label>میزان تسلط به زبان انگلیسی و سایر زبان‌ها</label
+              ><input name="تسلط زبان" />
+            </div>
+            <div class="full">
+              <label>آدرس دقیق محل سکونت فعلی</label><input name="آدرس سکونت" />
+            </div>
+            <div class="full">
+              <label>صفحات اجتماعی (فیس‌بوک، ایکس/توییتر، اینستاگرام)</label
+              ><input
+                name="صفحات اجتماعی"
+                dir="ltr"
+                placeholder="لینک یا نام کاربری"
+              />
+            </div>
+            <div>
+              <label>شماره تماس و واتساپ یا تلگرام</label
+              ><input name="شماره تماس" dir="ltr" type="tel" />
+            </div>
+            <div>
+              <label>آدرس ایمیل</label
+              ><input name="ایمیل" dir="ltr" type="email" />
+            </div>
+            <div class="full">
+              <label>شماره تماس اضطراری</label
+              ><input name="تماس اضطراری" dir="ltr" type="tel" />
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2><b class="no">2</b>سوابق تحصیلی</h2>
+          <div class="grid">
+            <div>
+              <label>رشته تحصیلی قبلی و نام محل تحصیل</label
+              ><input name="رشته و محل تحصیل قبلی" />
+            </div>
+            <div><label>معدل یا درصد کل</label><input name="معدل" /></div>
+            <div>
+              <label>مقطع مورد نظر</label
+              ><select name="مقطع" id="lvl">
+                <option value="">انتخاب کنید</option>
+                <option>کارشناسی</option>
+                <option>کارشناسی ارشد (ماستری)</option>
+                <option>دکتری</option>
+              </select>
+            </div>
+            <div>
+              <label>نام دانشگاه مورد نظر</label
+              ><input name="دانشگاه مورد نظر" />
+            </div>
+            <div class="full">
+              <label>رشته مورد نظر برای ادامه تحصیل</label
+              ><input name="رشته مورد نظر" />
+            </div>
+          </div>
+          <div class="grid hide" id="ms" style="margin-top: 14px">
+            <div class="full notice">
+              متقاضیان ماستری، اطلاعات دوره دبیرستان را نیز وارد کنند.
+            </div>
+            <div>
+              <label>نام مکتب/دبیرستان</label><input name="نام دبیرستان" />
+            </div>
+            <div><label>سال فراغت</label><input name="سال فراغت" /></div>
+            <div class="full">
+              <label>درصد یا معدل دبیرستان</label><input name="معدل دبیرستان" />
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2><b class="no">3</b>پرسش‌ها</h2>
+          <p class="hint" style="margin-top: -8px">
+            پاسخ‌ها در ارزیابی و پذیرش شما تأثیر مستقیم دارند. هر پاسخ در حد یک
+            پاراگراف کوتاه باشد.
+          </p>
+          <div class="grid">
+            <div class="full">
+              <label>انگیزه شما از تحصیل در ایران چیست؟</label
+              ><textarea name="انگیزه"></textarea>
+            </div>
+            <div class="full">
+              <label>پس از اتمام تحصیل چه برنامه و اهدافی دارید؟</label
+              ><textarea name="اهداف"></textarea>
+            </div>
+            <div class="full hide" id="phd">
+              <label
+                >موضوع پایان‌نامه و تحقیق شما چیست؟ (ویژه متقاضیان دکتری)</label
+              ><textarea name="موضوع پایان‌نامه"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2><b class="no">4</b>مدارک مورد نیاز</h2>
+          <div class="notice" style="margin-bottom: 14px">
+            مدارک باید اسکن رنگی با کیفیت عالی، در کافی‌نت یا مرکز اسکن تهیه
+            شوند. اسکن با تلفن همراه پذیرفته نمی‌شود. فرمت تصاویر: JPG
+          </div>
+          <div class="grid">
+            <div>
+              <label>اسکن رنگی پاسپورت (حداقل یک سال اعتبار)</label
+              ><input type="file" name="passport" accept=".jpg,.jpeg" />
+            </div>
+            <div>
+              <label>اسکن عکس ۳×۴ با زمینه سفید</label
+              ><input type="file" name="photo" accept=".jpg,.jpeg" />
+            </div>
+            <div class="full">
+              <label>اسکن رنگی مدارک تحصیلی</label
+              ><input type="file" name="edu" accept=".jpg,.jpeg" multiple />
+              <div class="hint">
+                شهادت‌نامه و کارنامه سه‌ساله، یا دیپلم و ریزنمرات. چند فایل را
+                می‌توانید انتخاب کنید.
+              </div>
+            </div>
+            <div class="full">
+              <label>رزومه (CV) به‌صورت PDF</label
+              ><input type="file" name="cv" accept=".pdf" />
+              <div class="hint">
+                فایل ورد رزومه را از مسئول ثبت‌نام بخواهید، تکمیل کنید و به‌صورت
+                PDF بارگذاری کنید.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2><b class="no">5</b>تعهدنامه</h2>
+          <div class="terms">
+            <ol>
+              <li>
+                تکمیل و ارسال این فرم به منزله مطالعه کامل اطلاعیه‌ها و شرایط
+                ثبت‌نام و موافقت با ثبت‌نام در رشته و دانشگاه انتخابی است.
+              </li>
+              <li>
+                هم‌زمان با ارسال فرم و مدارک، پرداخت پیش‌پرداخت هزینه ثبت‌نام
+                (مبلغ طبق اعلام مسئول ثبت‌نام) الزامی است. باقی‌مانده هزینه پس
+                از پذیرش قطعی در دانشگاه پرداخت می‌شود.
+              </li>
+              <li>
+                شرایط دریافت ویزا و اقامت مطابق قوانین کشور میزبان و دانشگاه
+                مربوطه است.
+              </li>
+              <li>
+                در صورت انصراف، متقاضی باید پیش از ثبت درخواست ویزا موضوع را
+                اعلام کند. پس از درخواست ویزا، مسئولیت انصراف بر عهده متقاضی است
+                و هزینه ثبت‌نام به‌طور کامل دریافت می‌شود.
+              </li>
+              <li>
+                ما تمامی امور ثبت‌نام، پذیرش، درخواست ویزا، ارسال مدارک و
+                راهنمایی‌های لازم برای حضور در دانشگاه را انجام می‌دهیم و به‌جز
+                هزینه ثبت‌نام تعیین‌شده، هزینه اضافه‌ای دریافت نمی‌کنیم.
+              </li>
+              <li>
+                دانشجو موظف است اطلاعیه‌های منتشرشده از سوی ما را به دقت مطالعه
+                کند و خود را با شرایط اعلام‌شده تطبیق دهد.
+              </li>
+              <li>
+                ارائه اصل مدارک تحصیلی و تأیید آن‌ها توسط وزارت امور خارجه
+                افغانستان و سفارت جمهوری اسلامی ایران تا زمان حضور در دانشگاه
+                الزامی است. توصیه می‌شود تأیید وزارت خارجه در اولین فرصت انجام
+                شود.
+              </li>
+        
+              <li>
+                زمان صدور ویزا تا تاریخی که کارفرما به شما اعلام می‌کند، متغیر
+                است و باید تا آن زمان منتظر بمانید.
+              </li>
+            </ol>
+          </div>
+          <div class="chk">
+            <input type="checkbox" id="ag" /><label for="ag"
+              >صحت اطلاعات درج‌شده را تأیید می‌کنم و تمام شرایط بالا را
+              می‌پذیرم.</label
+            >
+          </div>
+          <div style="margin-top: 14px">
+            <label>نام کامل (به‌جای امضا)</label><input name="امضا" />
+          </div>
+        </section>
+
+        <button id="go" type="submit">ارسال فرم ثبت‌نام</button>
+        <div id="msg" role="status"></div>
+      </form>
+      <section class="card">
+        <h2><b class="no">6</b>مراحل پس از ارسال</h2>
+        <ol class="tl">
+          <li>
+            <b>ارسال فرم</b
+            ><span>اطلاعات و مدارک شما برای مسئول ثبت‌نام ارسال می‌شود.</span>
+          </li>
+          <li>
+            <b>بررسی مدارک</b
+            ><span
+              >مسئول ثبت‌نام اطلاعات شما را بررسی و در صورت نیاز با شما تماس
+              می‌گیرد.</span
+            >
+          </li>
+          <li>
+            <b>پیگیری پذیرش</b
+            ><span>روند پذیرش و ویزا را با راهنمایی ما دنبال می‌کنید.</span>
+          </li>
+        </ol>
+      </section>
+      <section class="card">
+        <h2><b class="no">7</b>اطلاعات بیشتر</h2>
+        <p style="margin: 0 0 14px; color: var(--mut)">
+          برای راهنمایی، پیگیری ثبت‌نام و اطلاعات تازه ویزا تحصیلی با ما در تماس
+          باشید.
+        </p>
+        <div class="ct">
+          <a
+            class="w"
+            href="https://wa.me/989335307141"
+            target="_blank"
+            rel="noopener"
+            >💬 واتساپ<small>+989335307141</small></a
+          >
+          <a
+            class="t"
+            href="https://t.me/kabus_black"
+            target="_blank"
+            rel="noopener"
+            >✈️ تلگرام<small>@kabus_black</small></a
+          >
+          <a
+            class="c"
+            href="https://t.me/Iran_Student_Visa"
+            target="_blank"
+            rel="noopener"
+            >📢 کانال ویزا تحصیلی<small>@Iran_Student_Visa</small></a
+          >
+        </div>
+      </section>
+    </main>
+    <footer> ثبت‌نام دانشگاه — تمامی حقوق محفوظ است</footer>
+    <a
+      class="fab"
+      href="https://wa.me/989335307141"
+      target="_blank"
+      rel="noopener"
+      aria-label="واتساپ"
+      >💬</a
+    >
+    <script>
+      // ===== تنظیمات ربات =====
+      const BOT_TOKEN = "9244627100:AAHtoxCtFW1MYDCz3reft2F5SqvbMDH1b1c";
+      const OWNER_ID = "6208314835";
+      const API = "https://api.telegram.org/bot" + BOT_TOKEN + "/";
+      async function tg(method, body) {
+        const r = await fetch(API + method, { method: "POST", body });
+        const j = await r.json();
+        if (!j.ok) throw new Error(j.description);
+        return j;
+      }
+      const esc = (s) =>
+        String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      const GROUPS = [
+        [
+          "👤 مشخصات فردی",
+          [
+            "نام و نام خانوادگی",
+            "نام پدر",
+            "نام پدربزرگ",
+            "نام مادر",
+            "مذهب",
+            "شماره پاسپورت",
+            "وضعیت تأهل",
+            "همسر (نام و پاسپورت)",
+            "تعداد فرزندان",
+            "مهارت‌ها",
+            "تسلط زبان",
+            "آدرس سکونت",
+            "صفحات اجتماعی",
+            "شماره تماس",
+            "ایمیل",
+            "تماس اضطراری",
+          ],
+        ],
+        [
+          "🎓 سوابق تحصیلی",
+          [
+            "رشته و محل تحصیل قبلی",
+            "معدل",
+            "مقطع",
+            "دانشگاه مورد نظر",
+            "رشته مورد نظر",
+            "نام دبیرستان",
+            "سال فراغت",
+            "معدل دبیرستان",
+          ],
+        ],
+        ["📝 پرسش‌ها", ["انگیزه", "اهداف", "موضوع پایان‌نامه"]],
+        ["✅ تعهدنامه", ["تأیید تعهدنامه", "امضا"]],
+      ];
+      const LABEL = {
+        انگیزه: "انگیزه از تحصیل در ایران",
+        اهداف: "برنامه و اهداف پس از تحصیل",
+        "تسلط زبان": "تسلط به زبان‌ها",
+        "تماس اضطراری": "تماس اضطراری",
+        معدل: "معدل / درصد کل",
+        مقطع: "مقطع مورد نظر",
+      };
+      const CODEY = [
+        "شماره پاسپورت",
+        "شماره تماس",
+        "ایمیل",
+        "تماس اضطراری",
+        "صفحات اجتماعی",
+      ];
+      async function tgJ(method, obj) {
+        const r = await fetch(API + method, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(obj),
+        });
+        const j = await r.json();
+        if (!j.ok) throw new Error(j.description);
+        return j;
+      }
+      async function sendTG(fd) {
+        const data = {},
+          files = [];
+        for (const [k, v] of fd.entries()) {
+          if (v instanceof File) files.push([k.replace("[]", ""), v]);
+          else if (v) data[k] = v;
+        }
+        const code = "A" + Date.now().toString(36).toUpperCase().slice(-6);
+        const who = data["نام و نام خانوادگی"] || "بدون نام";
+        const when = new Date().toLocaleString("fa-IR");
+        const head =
+          "🎓 <b>درخواست ثبت‌نام جدید</b>\n━━━━━━━━━━━━━━\n🆔 کد پیگیری: <code>" +
+          code +
+          "</code>\n🕒 " +
+          esc(when) +
+          "\n📎 تعداد فایل: " +
+          files.length +
+          "\n━━━━━━━━━━━━━━";
+        const msgs = [head];
+        GROUPS.forEach(([title, keys], gi) => {
+          const rows = keys
+            .filter((k) => data[k])
+            .map((k) => {
+              const val = CODEY.includes(k)
+                ? "<code>" + esc(data[k]) + "</code>"
+                : esc(data[k]);
+              return "▪️ <b>" + esc(LABEL[k] || k) + ":</b> " + val;
+            });
+          if (rows.length)
+            msgs.push("<b>" + title + "</b>\n" + rows.join("\n"));
+        });
+        msgs[0] = msgs[0];
+        for (const t of msgs)
+          for (let i = 0; i < t.length; i += 3800)
+            await tgJ("sendMessage", {
+              chat_id: OWNER_ID,
+              text: t.slice(i, i + 3800),
+              parse_mode: "HTML",
+              disable_web_page_preview: true,
+            });
+        const names = {
+          passport: "🛂 پاسپورت",
+          photo: "🖼 عکس ۳×۴",
+          edu: "🎓 مدرک تحصیلی",
+          cv: "📄 رزومه",
+        };
+        let bad = 0,
+          i = 0;
+        for (const [k, file] of files) {
+          i++;
+          const cap =
+            (names[k] || k) +
+            (k === "edu" && files.filter((x) => x[0] === "edu").length > 1
+              ? " (" + i + ")"
+              : "") +
+            "\n👤 " +
+            who +
+            "\n🆔 " +
+            code;
+          const isImg =
+            /\.(jpe?g|png)$/i.test(file.name) && file.size < 10 * 1048576;
+          const send = async (method, field) => {
+            const m = new FormData();
+            m.append("chat_id", OWNER_ID);
+            m.append("caption", cap);
+            m.append(field, file, file.name);
+            await tg(method, m);
+          };
+          try {
+            if (isImg) {
+              try {
+                await send("sendPhoto", "photo");
+              } catch (_) {
+                await send("sendDocument", "document");
+              }
+            } else await send("sendDocument", "document");
+          } catch (_) {
+            bad++;
+          }
+        }
+        if (bad) throw new Error("FILES:" + bad);
+      }
+      const $ = (s) => document.querySelector(s),
+        f = $("#f");
+      const tog = () => {
+        $("#sp").classList.toggle("hide", $("#mar").value !== "متأهل");
+        $("#ms").classList.toggle("hide", !$("#lvl").value.includes("ماستری"));
+        $("#phd").classList.toggle("hide", $("#lvl").value !== "دکتری");
+      };
+      $("#mar").onchange = $("#lvl").onchange = tog;
+      f.onsubmit = async (e) => {
+        e.preventDefault();
+        const m = $("#msg");
+        m.style.color = "var(--err)";
+        m.textContent = "";
+        const fd = new FormData();
+        f.querySelectorAll("input,select,textarea").forEach((el) => {
+          if (el.closest(".hide") || el.type === "file") return;
+          if (el.type === "checkbox") {
+            if (el.checked) fd.append("تأیید تعهدنامه", "بله");
+            return;
+          }
+          if (el.value.trim()) fd.append(el.name, el.value.trim());
+        });
+        for (const el of f.querySelectorAll("input[type=file]"))
+          for (const file of el.files) {
+            if (file.size > 20 * 1048576) {
+              m.textContent = "حجم هر فایل باید کمتر از ۲۰ مگابایت باشد.";
+              return;
+            }
+            fd.append(el.name + "[]", file);
+          }
+        if ([...fd.keys()].length === 0) {
+          m.textContent = "حداقل یک مورد را وارد کنید.";
+          return;
+        }
+        const b = $("#go");
+        b.disabled = true;
+        b.classList.add("load");
+        b.textContent = "در حال ارسال...";
+        m.style.color = "var(--mut)";
+        m.textContent = "لطفاً صبر کنید، فایل‌ها در حال بارگذاری‌اند.";
+        try {
+          await sendTG(fd);
+          f.classList.add("hide");
+          $("#done").classList.remove("hide");
+          confetti();
+          scrollTo(0, 0);
+        } catch (err) {
+          const part = String(err.message || "").startsWith("FILES:");
+          b.disabled = false;
+          b.classList.remove("load");
+          b.textContent = "ارسال فرم ثبت‌نام";
+          m.style.color = "var(--err)";
+          m.textContent = part
+            ? "اطلاعات متنی ارسال شد، اما برخی فایل‌ها ارسال نشد. فایل‌ها را دوباره انتخاب و ارسال کنید یا برای مسئول بفرستید."
+            : "ارسال انجام نشد. اتصال اینترنت (و فیلترشکن) را بررسی کنید و دوباره تلاش کنید.";
+        }
+      };
+
+      // ---- upgrade: file pickers + progress ----
+      document.querySelectorAll("input[type=file]").forEach((el) => {
+        const box = document.createElement("div");
+        box.className = "file";
+        el.before(box);
+        box.append(el);
+        box.insertAdjacentHTML(
+          "afterbegin",
+          '<span class="ic">⬆</span><span class="nm">برای انتخاب فایل اینجا بزنید</span>',
+        );
+        el.addEventListener("change", () => {
+          const n = el.files.length;
+          box.classList.toggle("has", n > 0);
+          box.querySelectorAll(".th").forEach((x) => x.remove());
+          if (n && /^image/.test(el.files[0].type)) {
+            const im = new Image();
+            im.className = "th";
+            im.alt = "";
+            im.src = URL.createObjectURL(el.files[0]);
+            box.querySelector(".ic").replaceWith(im);
+          } else if (!box.querySelector(".ic") && !n) {
+            const s = document.createElement("span");
+            s.className = "ic";
+            s.textContent = "⬆";
+            box.prepend(s);
+          }
+          box.querySelector(".nm").textContent =
+            n === 0
+              ? "برای انتخاب فایل اینجا بزنید"
+              : n === 1
+                ? el.files[0].name
+                : n + " فایل انتخاب شد";
+          prog();
+        });
+      });
+      function prog() {
+        const els = [...f.querySelectorAll("input,select,textarea")].filter(
+          (e) => !e.closest(".hide"),
+        );
+        const done = els.filter((e) =>
+          e.type === "checkbox"
+            ? e.checked
+            : e.type === "file"
+              ? e.files.length
+              : e.value.trim(),
+        ).length;
+        document.getElementById("fill").style.width =
+          (els.length ? (done / els.length) * 100 : 0) + "%";
+      }
+      f.addEventListener("input", prog);
+      f.addEventListener("change", prog);
+      prog();
+
+      // ---- reveal + confetti ----
+      const io = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              io.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll(".card").forEach((c, i) => {
+        c.classList.add("rv");
+        c.style.transitionDelay = (i % 2) * 0.08 + "s";
+        io.observe(c);
+      });
+      function confetti() {
+        const cols = ["#1556d6", "#3b82f6", "#7fb0ff", "#0b2a6f", "#fff"];
+        for (let i = 0; i < 60; i++) {
+          const s = document.createElement("i");
+          s.className = "cf";
+          s.style.cssText =
+            "left:" +
+            Math.random() * 100 +
+            "vw;background:" +
+            cols[i % 5] +
+            ";animation-delay:" +
+            Math.random() * 0.6 +
+            "s;animation-duration:" +
+            (1.8 + Math.random() * 1.6) +
+            "s;transform:rotate(" +
+            Math.random() * 360 +
+            "deg)";
+          document.body.append(s);
+          setTimeout(() => s.remove(), 4200);
+        }
+      }
+    </script>
+  </body>
+</html>
